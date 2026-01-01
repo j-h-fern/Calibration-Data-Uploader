@@ -15,13 +15,13 @@ namespace Sen_load
         [STAThread]
         static void Main()
         {
-            //DbConn db = new DbConn("Provider = Microsoft.ACE.OLEDB.16.0; Data Source = Z:\\QA\\Laverton GAS\\LN_CAL_DB\\TESTDB\\CAL_DB.accdb");
-            DbConn db = new DbConn("Provider = Microsoft.ACE.OLEDB.16.0; Data Source = Z:\\QA\\Laverton GAS\\LN_CAL_DB\\CAL_DB.accdb");
+            
+            DbConn db = new DbConn();// Add in your Db path here 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new CalCertForm(db));
+            
             Application.Run(new Main(db));
-            //Application.Run(new SensorLoadForm(db));
+            
         }
     }
 }
