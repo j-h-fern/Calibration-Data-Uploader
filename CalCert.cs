@@ -13,6 +13,11 @@ namespace Sen_load
     internal class CalCert : IdbItem
     {
         private IdbItem Equipment;
+            /// <summary>
+            /// Represents a calibration certificate record used to build SQL insert/update
+            /// dictionaries. Consumers call <see cref="CreateNewQueryDict"/> or
+            /// <see cref="CreateUpdateQueryDict"/> to get field/value mappings.
+            /// </summary>
         private IdbItem CertType;
         private IdbItem Suplier;
         private IdbItem Approver;
@@ -24,6 +29,19 @@ namespace Sen_load
 
 
 
+            /// <summary>
+            /// Construct a <see cref="CalCert"/> with the required reference number and
+            /// optional related items.
+            /// </summary>
+            /// <param name="_refNo">Certificate reference number (primary identifier).</param>
+            /// <param name="_equipment">Optional equipment item implementing <see cref="IdbItem"/>.</param>
+            /// <param name="_certType">Optional certificate type item.</param>
+            /// <param name="_suplier">Optional supplier item.</param>
+            /// <param name="_approver">Optional approver item.</param>
+            /// <param name="_compDate">Optional completion date string.</param>
+            /// <param name="_freq">Optional frequency value (numeric).</param>
+            /// <param name="_renew">Whether the certificate should be renewed.</param>
+            /// <param name="_period">Frequency period label (e.g. "Years").</param>
         // Requiers a Refernece number to be instantiated other fields are optional 
         public CalCert(string _refNo,  IdbItem _equipment = null, IdbItem _certType = null, IdbItem _suplier = null, IdbItem _approver= null,  string _compDate = null, float _freq= 0.0F, bool _renew = false , string _period = "Years")
         {
@@ -39,37 +57,64 @@ namespace Sen_load
             this.period = _period;
 
 
+                /// <summary>
+                /// Return the certificate identifier (reference number).
+                /// </summary>
+                /// <returns>Reference number string.</returns>
         }
 
 
 
 
+                /// <summary>
+                /// Return the underlying certificate type identifier via the wrapped <see cref="IdbItem"/>.
+                /// </summary>
+                /// <returns>Type string from the `CertType` item.</returns>
 
 
         public string GetID()
         {
             return RefNo;
+                /// <summary>
+                /// Set the certificate type on the wrapped `CertType` item.
+                /// </summary>
+                /// <param name="type">Type value to set.</param>
         }
 
         public string Get_Type()
         {
             return CertType.Get_Type();
+                /// <summary>
+                /// Mark this certificate as renewed.
+                /// </summary>
+                /// <returns>Always returns true after setting the flag.</returns>
         }
 
         public void SetType(string type)
         {
             this.CertType.SetType(type);
         }
+                /// <summary>
+                /// Build and return an UPDATE SQL string for this certificate using <see cref="CreateUpdateQueryDict"/>.
+                /// </summary>
+                /// <returns>SQL UPDATE string.</returns>
 
         public bool RenewCert()
         {
             this.Renew = true.ToString().ToLower();
 
             return true;
+                /// <summary>
+                /// Placeholder for loading equipment details; currently unimplemented.
+                /// </summary>
         }
 
 
 
+                /// <summary>
+                /// Create a dictionary of column->value pairs for an UPDATE operation.
+                /// </summary>
+                /// <returns>Dictionary of field names and values, or null on error.</returns>
         public string updateCert()
         {
             
@@ -113,6 +158,11 @@ namespace Sen_load
                 {
                     query.Add("frequncey", FreqCalc.FreqCalculator(Freq, period).ToString());
                 }
+                /// <summary>
+                /// Format a completion <see cref="DateTime"/> to the database date string format (yyyy-MM-dd).
+                /// </summary>
+                /// <param name="compdate">Completion date to format.</param>
+                /// <returns>Formatted date string, or null on error.</returns>
                 if(Renew != null)
                 {
                     query.Add("renew",Renew);
@@ -128,6 +178,11 @@ namespace Sen_load
                 return null;
 
             }
+                /// <summary>
+                /// Create a dictionary for inserting a new certificate row.
+                /// This includes result fields via `Result.SetResultsFromDict`.
+                /// </summary>
+                /// <returns>Dictionary mapping column names to values or null on error.</returns>
 
 
         }

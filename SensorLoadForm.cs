@@ -17,9 +17,17 @@ namespace Sen_load
 {
     public partial class SensorLoadForm : Form
     {
+        /// <summary>
+        /// Form used to select an Excel workbook and import calibration results,
+        /// correction factors and SN factors into the database via <see cref="DbConn"/>.
+        /// </summary>
        private WorkBook wbook;
        private DbConn db;
         private Result results;
+        /// <summary>
+        /// Create the import form with a shared database connection.
+        /// </summary>
+        /// <param name="db">Shared <see cref="DbConn"/> instance used to execute SQL.</param>
         public SensorLoadForm(DbConn db
             )
         {
@@ -141,7 +149,6 @@ namespace Sen_load
                 {
                     deBugTextBox.Clear();
                     deBugTextBox.Text = $"File : {openFileDialog1.FileName} \r\n";
-                    
                     results = new Result();
                     var filePath = openFileDialog1.FileName;
                    await wbook.OpenDoc(filePath);
@@ -149,13 +156,8 @@ namespace Sen_load
                     loadResult();
                     loadSNFactors();
                     //Get the corrections Data
-                    
-                    
                     wbook.CloseWorkBook();
-
-
                 }
-
                 catch (Exception ex)
                 {
                     MessageBox.Show($"\nError message: {ex.Message}\n\n" +

@@ -13,9 +13,17 @@ namespace Sen_load
 {
     public partial class Main : Form
     {
+        /// <summary>
+        /// Main MDI window for the application. Hosts child forms such as
+        /// `SensorLoadForm` and `CalCertForm` and forwards database connection.
+        /// </summary>
         private DbConn _dbConn;
         private CalCertForm _calCertForm;
         private SensorLoadForm _sensorLoadForm;
+        /// <summary>
+        /// Create the main window with an existing database connection wrapper.
+        /// </summary>
+        /// <param name="db">Shared <see cref="DbConn"/> instance used by child forms.</param>
         public Main(DbConn db)
         {
             InitializeComponent();
