@@ -8,6 +8,13 @@ namespace Sen_load
 {
     static internal class FreqCalc
     {
+        /// <summary>
+        /// Convert a period value to years. Accepts "years" or "months" for the scale.
+        /// </summary>
+        /// <param name="Period">Numeric period (e.g. 1, 12).</param>
+        /// <param name="scale">Time scale: "years" (default) or "months".</param>
+        /// <returns>Period expressed in years.</returns>
+        /// <exception cref="Exception">Thrown when scale is not recognised.</exception>
         static public float FreqCalculator(float Period, string scale = "years")
         {
             if (scale != null)

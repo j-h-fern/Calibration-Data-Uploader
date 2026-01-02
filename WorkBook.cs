@@ -13,6 +13,10 @@ namespace Sen_load
 {
     internal class WorkBook
     {
+        /// <summary>
+        /// Helper that wraps Excel interop for opening workbooks, reading header
+        /// columns and extracting row data. Requires Excel to be installed.
+        /// </summary>
         private Workbook ExWBook;
         private Worksheet wrkSht;
         private Microsoft.Office.Interop.Excel.Application exApp;
@@ -23,6 +27,12 @@ namespace Sen_load
 
 
 
+        /// <summary>
+        /// Open an Excel workbook and select the named worksheet.
+        /// </summary>
+        /// <param name="file_path">Full path to the Excel file.</param>
+        /// <param name="sheetName">Worksheet name to open, defaults to "Results".</param>
+        /// <returns>Task that resolves to true on success, false on error.</returns>
         public  Task<bool> OpenDoc(string file_path, string sheetName = "Results")
         {
             exApp = null;
@@ -50,6 +60,13 @@ namespace Sen_load
 
         }
 
+        /// <summary>
+        /// Read the header row from <paramref name="startRow"/> between <paramref name="startCol"/>
+        /// and the last non-empty column and return the column names.
+        /// </summary>
+        /// <param name="startCol">One-based starting column index.</param>
+        /// <param name="startRow">One-based starting row index for the header.</param>
+        /// <returns>Task resolving to a list of column name strings.</returns>
         public Task<List<string>> GetColumns(int startCol, int startRow)
         {
             List<string> results = new List<string>();
@@ -68,6 +85,11 @@ namespace Sen_load
 
 
 
+        /// <summary>
+        /// Determine the number of populated rows starting at <paramref name="startRow"/>.
+        /// </summary>
+        /// <param name="startRow">One-based starting row to inspect.</param>
+        /// <returns>Number of rows found, or -1 if none detected.</returns>
         public int FindNoRows(int startRow)
         {
 
@@ -81,6 +103,12 @@ namespace Sen_load
             return -1;
         }
 
+        /// <summary>
+        /// Determine the number of populated columns starting at <paramref name="startCol"/>.
+        /// </summary>
+        /// <param name="startCol">One-based starting column to inspect.</param>
+        /// <param name="startRow">Row index used to detect empty cells.</param>
+        /// <returns>Index of the last populated column, or -1 on failure.</returns>
         public int FindNoCols(int startCol, int startRow)
         {
 
@@ -96,6 +124,13 @@ namespace Sen_load
         }
 
 
+        /// <summary>
+        /// Read rows of data from the worksheet between the start column/row and the detected end.
+        /// Each row is returned as a list of strings (cells).
+        /// </summary>
+        /// <param name="startCol">One-based starting column index.</param>
+        /// <param name="startRow">One-based starting row index for data rows.</param>
+        /// <returns>Task resolving to a list of rows, each row a list of string values.</returns>
         public  Task<List<List<string>>> GetResults(int startCol, int startRow)
         {
             int noEntries= this.FindNoRows(startRow) + startRow;
@@ -124,6 +159,10 @@ namespace Sen_load
 
         }
 
+        /// <summary>
+        /// Close the Excel application associated with this instance. Safe to call
+        /// if the workbook was not opened.
+        /// </summary>
         public void CloseWorkBook()
         {
                        

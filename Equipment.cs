@@ -8,6 +8,10 @@ namespace Sen_load
 {
      public class Equipment : IdbItem
     {
+        /// <summary>
+        /// Represents a physical equipment item that maps to DB rows (provers, test equipment, etc.).
+        /// Implements `IdbItem` for use by loaders and forms.
+        /// </summary>
         public string id { get; set;}
         public string name { get;  set;}
         public string serialNo { get;  set;}
@@ -31,15 +35,20 @@ namespace Sen_load
 
         }
 
+        /// <summary>Return identifier.</summary>
         public string GetID()
         { return id; }
-        public string GetName() 
+        /// <summary>Return display name.</summary>
+        public string GetName()
         { return name; }
-        public string GetSerialNo() 
+        /// <summary>Return serial number.</summary>
+        public string GetSerialNo()
         { return serialNo; }
+        /// <summary>Return the configured type string.</summary>
         public string Get_Type()
         { return type.ToString(); }
 
+        /// <summary>Assign the type string for this equipment instance.</summary>
         public void SetType(string type)
         {
             this.type = type;

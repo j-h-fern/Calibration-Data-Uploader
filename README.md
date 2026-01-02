@@ -26,6 +26,23 @@ Key files
 - Domain model example: [CalCert.cs](CalCert.cs) — creates query dictionaries for certificate records.
 - SQL helpers: [QueryBuilder.cs](QueryBuilder.cs) — helper to build `INSERT`/`UPDATE` SQL strings used across the app.
 
+What changed (documentation)
+- I added XML documentation comments to the core import and DB helpers to make the code easier to navigate for contributors and tools. Files updated include:
+	- `DbConn.cs`, `Main.cs`, `SensorLoadForm.cs`, `CalCert.cs`, `WorkBook.cs`, `Result.cs`, `QueryBuilder.cs`
+	- Interfaces and helpers: `IdbItem.cs`, `ISetResults.cs`, `GetAlpha.cs`, `FreqCalc.cs`, `EqType.cs`, `Equipment.cs`, `DbItem.cs`, `CreateLGRefNo.cs`
+
+Developer notes
+- Configure the DB connection: open `Program.cs` and construct `DbConn` with a valid OLE DB connection string (the sample placeholder must be replaced).
+- Excel requirement: Excel must be installed for `Microsoft.Office.Interop.Excel` interop calls used by `WorkBook.cs`.
+- Run flow: select an Excel file in the UI; `SensorLoadForm` maps rows to `Result` and calls `QueryBuilder.InsertInto()`; SQL strings are executed by `DbConn.InsertQuery()`.
+- Safety: `QueryBuilder` emits raw SQL strings (no parameterization). Values are quoted by `Result.AddQuotes()` — review this area before using with external/untrusted inputs.
+
+Next steps I can take
+- Run a build to confirm no issues from comments and small refactors.
+- Add XML comments to any remaining files you want documented.
+- Create a short CONTRIBUTING note describing how to set the DB connection and Excel expectations.
+
+
 Developer notes & patterns
 - Database writes: components set `DbConn.input` to a SQL string and call `InsertQuery()`; inspect `DbConn.input` when debugging SQL.
 - Excel: `WorkBook.OpenDoc()` returns results as arrays; `SensorLoadForm` maps columns to `Result` objects then uses `QueryBuilder.InsertInto()`.

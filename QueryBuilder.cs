@@ -8,6 +8,12 @@ namespace Cal_db_app
 {
      static class  QueryBuilder
     {
+        /// <summary>
+        /// Simple SQL string builder used across the application to construct
+        /// INSERT and UPDATE statements from dictionaries of column/value pairs.
+        /// This class produces raw SQL strings (no parameterization) — callers
+        /// are responsible for safe quoting of values when needed.
+        /// </summary>
        
         
 
@@ -15,6 +21,12 @@ namespace Cal_db_app
 
 
 
+        /// <summary>
+        /// Build an INSERT SQL statement for the given table and values.
+        /// </summary>
+        /// <param name="tableName">Target table name.</param>
+        /// <param name="values">Dictionary of column -> value (already quoted if necessary).</param>
+        /// <returns>INSERT SQL string, or null when <paramref name="values"/> is null/empty.</returns>
         public static string InsertInto(string tableName, Dictionary<string,string> values)
         {
             if( values == null || values.Count == 0 )
@@ -49,6 +61,15 @@ namespace Cal_db_app
 
         }
 
+        /// <summary>
+        /// Build an UPDATE SQL statement for the given table. Values are added
+        /// from the supplied dictionary; the final WHERE clause matches <paramref name="col"/>=<paramref name="value"/>.
+        /// </summary>
+        /// <param name="tableName">Target table name.</param>
+        /// <param name="col">Column used in the WHERE clause.</param>
+        /// <param name="value">Value for the WHERE clause (not quoted here; method adds quotes for non-boolean values).</param>
+        /// <param name="values">Dictionary of column -> value strings to set.</param>
+        /// <returns>UPDATE SQL string, or null when <paramref name="values"/> is null/empty.</returns>
         public static string Update(string tableName, string col, string value, Dictionary<string, string> values )
         {
             if (values == null || values.Count == 0)

@@ -169,7 +169,7 @@ namespace Cal_db_app
         }
         // loads string in the Db input variable to the DB
         /// <summary>
-        /// Execute a non-query SQL statement held in <see cref="input"/> (typically an INSERT/UPDATE).
+        /// Execute a non-query SQL statement held in <see cref="input"/> ( INSERT).
         /// Returns true on success, false on OleDbException.
         /// </summary>
         /// <returns>Task resolving to success (true/false).</returns>
