@@ -37,8 +37,8 @@ Developer notes
 - Run flow: select an Excel file in the UI; `SensorLoadForm` maps rows to `Result` and calls `QueryBuilder.InsertInto()`; SQL strings are executed by `DbConn.InsertQuery()`.
 - Safety: `QueryBuilder` emits raw SQL strings (no parameterization). Values are quoted by `Result.AddQuotes()` — review this area before using with external/untrusted inputs.
 
-Next steps I can take
-- Run a build to confirm no issues from comments and small refactors.
+
+
 - Add XML comments to any remaining files you want documented.
 - Create a short CONTRIBUTING note describing how to set the DB connection and Excel expectations.
 
